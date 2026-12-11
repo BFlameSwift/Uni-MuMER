@@ -57,6 +57,7 @@ The current release includes:
 - `tree`: generation of the UniMuMER-Tree supervision target from tokenized LaTeX
 - `can`: generation of symbol-counting supervision paired with the corresponding LaTeX target
 - `make_mathnet_hmer_data.py`: port of the MathNet-based caption cleaning and HMER prompt-data pipeline from `mathnet-ly/0410_proc_file.ipynb`
+- `prepare_hmer_images.py`: standalone image preprocessing CLI for CROHME, MNE, HME100K, CROHME 2023 InkML, and MathWriting InkML (see [`preprocess/IMAGE_PREPROCESS.md`](./preprocess/IMAGE_PREPROCESS.md))
 - `preprocess/MathNet4clean`: a pinned submodule for external MathNet preprocessing utilities and normalization reference code
 
 The main entry points are:
@@ -82,7 +83,7 @@ python preprocess/make_unimumer_tree_data.py \
   --output preprocess/examples/unimumer_tree/sample_tree.json
 ```
 
-Additional usage details, implementation notes, and ready-to-run examples are provided in [`preprocess/README.md`](./preprocess/README.md), [`preprocess/examples/unimumer_tree/`](./preprocess/examples/unimumer_tree), and [`preprocess/examples/mathnet_hmer/`](./preprocess/examples/mathnet_hmer).
+Additional usage details, implementation notes, and ready-to-run examples are provided in [`preprocess/README.md`](./preprocess/README.md), [`preprocess/IMAGE_PREPROCESS.md`](./preprocess/IMAGE_PREPROCESS.md), [`preprocess/examples/unimumer_tree/`](./preprocess/examples/unimumer_tree), and [`preprocess/examples/mathnet_hmer/`](./preprocess/examples/mathnet_hmer).
 
 For the MathNet-based preprocessing dependency, initialize submodules after cloning:
 

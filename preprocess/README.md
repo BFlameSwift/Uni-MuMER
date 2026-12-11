@@ -4,6 +4,18 @@ We provide the preprocessing utilities used to convert the original notebook
 workflows into reusable command-line tools for dataset construction and
 reproducibility.
 
+## Image Preprocessing
+
+`prepare_hmer_images.py` provides standalone CLI utilities for the dataset-level image standardization pipeline used to construct the Uni-MuMER training and evaluation sets (`data.zip`):
+
+- `crohme-pkl`: unpack CoMER `images.pkl` (binary black-background) and invert to white-background `.jpg` (preserves original CoMER dimensions)
+- `invert`: batch color-invert black-background bitmaps (CROHME / MNE / CROHME2023) to white-background `.jpg`
+- `hme100k`: convert raw HME100K images to grayscale, resize proportionally to fixed height `H = 120` (`cv2.INTER_AREA`, CoMER convention), and save 3-channel RGB `.jpg`
+- `crohme2023-inkml`: render official `TC11_CROHME23/INKML` traces via `matplotlib` (`figsize=(6.4, 4.8)`, `dpi=100`, `linewidth=2.0`, `bbox_inches='tight'`) to white-background `.jpg`
+- `mathwriting-inkml`: render official `mathwriting-2024` `.inkml` traces via `pycairo` (`margin=10`, `stroke_width=3.0`) to white-background RGB `.png`
+
+Full dataset provenance (upstream conventions vs. Uni-MuMER steps), Qwen2.5-VL built-in `smart_resize` training/inference settings (`image_max_pixels=262144` during training), usage examples, and references are documented in [`preprocess/IMAGE_PREPROCESS.md`](./IMAGE_PREPROCESS.md).
+
 ## MathNet4clean Submodule
 
 We track [`preprocess/MathNet4clean`](./MathNet4clean) as a git submodule to
